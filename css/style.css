@@ -1,0 +1,180 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* Variables */
+:root {
+  --bg-color: linear-gradient(180deg, #EBF2FC 0%, #EEF8F9 100%);
+  --text-color: #000;
+  --box-bg: #eee;
+  --accent-color: red;
+}
+
+.dark-mode {
+  --bg-color: linear-gradient(180deg, #040918 0%, #091540 100%);
+  --text-color: #fff;
+  --box-bg: #333;
+  --accent-color: #e63946;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+/* START */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #9999;
+  border-radius: 10px;
+  padding: 10px 5px;
+}
+
+#themeToggle {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.extensionsList {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.ulButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.ulButtons button {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: 0;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.ulButtons button.active {
+  background-color: #222;
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.box {
+  background-color: var(--box-bg);
+  border: 2px solid black;
+  padding: 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.box .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.box .radio {
+  flex: 1;
+  cursor: pointer;
+  max-width: 40px;
+  border-radius: 20px;
+  position: relative;
+  height: 20px;
+  background-color: var(--accent-color);
+  padding: 2px 5px;
+}
+
+.box .radio .cercle {
+  position: absolute;
+  background-color: black;
+  height: 100%;
+  width: 45%;
+  border-radius: 50%;
+  left: 0;
+}
+
+.box .remove {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: 0;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.box .remove:hover {
+  background-color: #b60000;
+}
+
+
+.box .radio {
+  position: relative;
+  background-color: #ccc;
+  transition: background-color 0.3s ease;
+}
+
+.box .radio .cercle {
+  left: 2px;
+  transition: all 0.3s ease;
+}
+
+.box .radio .cercle.active {
+  left: 50%;
+  background-color: limegreen;
+}
+
+.dark-mode .radio {
+  background-color: #666;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ulButtons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}
